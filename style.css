@@ -145,8 +145,8 @@ h3 {
 }
 .projects {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
 }
 .project {
   background: var(--panel);
@@ -189,14 +189,32 @@ figcaption {
   color: var(--accent);
   margin-bottom: 12px;
 }
+.p1,
+.p2 {
+  display: grid;
+  grid-template-columns: 0.82fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 40px;
+}
 .p1 .project-body,
 .p2 .project-body {
-  min-height: 210px;
+  grid-column: 1;
+  grid-row: 1;
+  padding: 0;
+  min-height: 0;
+}
+.p1 .art,
+.p2 .art {
+  grid-column: 2;
+  grid-row: 1;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 5px;
 }
 .p1 .project-body a,
 .p2 .project-body a {
-  margin-top: auto;
-  padding-top: 15px;
+  margin-top: 12px;
 }
 .art {
   height: 145px;
@@ -234,13 +252,14 @@ figcaption {
 }
 .featured-media .art {
   height: auto;
-  aspect-ratio: 16/8;
+  aspect-ratio: 16/10;
   background: #24372b;
   color: var(--accent);
   border-radius: 5px;
 }
 .search-result {
   width: 100%;
+  height: auto;
   display: block;
   border-radius: 3px;
   margin-top: 12px;
@@ -282,7 +301,9 @@ figcaption {
   align-items: center;
 }
 .about img {
-  width: 100%;
+  width: min(100%, 308px);
+  height: auto;
+  justify-self: center;
   border-radius: 7px;
   display: block;
 }
@@ -335,11 +356,15 @@ footer {
   }
   .projects,
   .p0,
+  .p1,
+  .p2,
   .services,
   .about {
     grid-template-columns: 1fr;
   }
-  .p0 {
+  .p0,
+  .p1,
+  .p2 {
     padding: 22px;
     gap: 20px;
   }
@@ -355,9 +380,10 @@ footer {
   .about img {
     max-width: 480px;
   }
-  .p1 .project-body,
-  .p2 .project-body {
-    min-height: 180px;
+  .p1 .art,
+  .p2 .art {
+    grid-column: 1;
+    grid-row: 2;
   }
 }
 @media (prefers-reduced-motion: reduce) {
