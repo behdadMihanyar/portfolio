@@ -391,3 +391,33 @@ footer {
     scroll-behavior: auto;
   }
 }
+
+/* Ghasr dashboard: preserve the entire screenshot and its native proportions. */
+.p1.ghasr-project .ghasr-cover {
+  aspect-ratio: auto;
+  height: auto;
+  min-width: 0;
+  background: transparent;
+}
+.ghasr-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+.tech-stack li {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 9px;
+}
